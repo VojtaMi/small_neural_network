@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#2f3946"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#267a4c"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f4ed; }
+      .title { font: 700 34px Arial, sans-serif; fill: #1f2933; }
+      .subtitle { font: 18px Arial, sans-serif; fill: #56616f; }
+      .box { fill: #ffffff; stroke: #2f3946; stroke-width: 2; rx: 8; }
+      .box-blue { fill: #eaf3ff; stroke: #2f66a3; stroke-width: 2; rx: 8; }
+      .box-green { fill: #eaf7ef; stroke: #267a4c; stroke-width: 2; rx: 8; }
+      .box-red { fill: #fff0ed; stroke: #b84a3a; stroke-width: 2; rx: 8; }
+      .label { font: 700 19px Arial, sans-serif; fill: #1f2933; }
+      .text { font: 16px Arial, sans-serif; fill: #2f3946; }
+      .small { font: 14px Arial, sans-serif; fill: #56616f; }
+      .code { font: 15px "DejaVu Sans Mono", Consolas, monospace; fill: #202933; }
+      .arrow { fill: none; stroke: #2f3946; stroke-width: 3; marker-end: url(#arrow); }
+      .arrow-green { fill: none; stroke: #267a4c; stroke-width: 4; marker-end: url(#arrow-green); }
+      .dashed { stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="780"/>
+
+  <text x="70" y="65" class="title">Single Neuron Learning Feedback Loop</text>
+  <text x="70" y="98" class="subtitle">One training example: inputs = [0, 1], target = 1</text>
+
+  <rect x="70" y="170" width="190" height="120" class="box-blue"/>
+  <text x="95" y="205" class="label">Inputs</text>
+  <text x="95" y="238" class="code">x0 = 0</text>
+  <text x="95" y="265" class="code">x1 = 1</text>
+
+  <rect x="350" y="150" width="230" height="160" class="box"/>
+  <text x="375" y="185" class="label">Weights + Bias</text>
+  <text x="375" y="220" class="code">w0 * x0</text>
+  <text x="375" y="247" class="code">w1 * x1</text>
+  <text x="375" y="274" class="code">+ bias</text>
+
+  <rect x="670" y="170" width="210" height="120" class="box"/>
+  <text x="700" y="205" class="label">Raw Value</text>
+  <text x="700" y="242" class="code">z = w*x + b</text>
+  <text x="700" y="267" class="small">before sigmoid</text>
+
+  <rect x="970" y="170" width="170" height="120" class="box"/>
+  <text x="1008" y="205" class="label">Sigmoid</text>
+  <text x="1012" y="242" class="code">0..1</text>
+  <text x="1000" y="267" class="small">squashes z</text>
+
+  <rect x="970" y="380" width="170" height="120" class="box-red"/>
+  <text x="1008" y="415" class="label">Output</text>
+  <text x="1005" y="452" class="code">0.198</text>
+  <text x="1005" y="477" class="small">too low</text>
+
+  <rect x="665" y="380" width="220" height="120" class="box-red"/>
+  <text x="695" y="415" class="label">Compare</text>
+  <text x="695" y="450" class="code">target = 1</text>
+  <text x="695" y="477" class="code">error = +0.802</text>
+
+  <rect x="350" y="380" width="230" height="120" class="box-green"/>
+  <text x="375" y="415" class="label">Delta</text>
+  <text x="375" y="450" class="code">error * slope</text>
+  <text x="375" y="477" class="small">positive, so push up</text>
+
+  <rect x="70" y="380" width="190" height="170" class="box-green"/>
+  <text x="95" y="415" class="label">Update</text>
+  <text x="95" y="450" class="code">w += lr*d*x</text>
+  <text x="95" y="477" class="code">b += lr*d</text>
+  <line x1="95" y1="500" x2="235" y2="500" stroke="#9fb4a8" stroke-width="1"/>
+  <text x="95" y="526" class="small">x0 = 0: w0 unchanged</text>
+
+  <path d="M 260 230 H 340" class="arrow"/>
+  <path d="M 580 230 H 660" class="arrow"/>
+  <path d="M 880 230 H 960" class="arrow"/>
+  <path d="M 1055 290 V 370" class="arrow"/>
+  <path d="M 970 440 H 895" class="arrow"/>
+  <path d="M 665 440 H 590" class="arrow"/>
+  <path d="M 350 440 H 270" class="arrow"/>
+
+  <path d="M 165 380 V 340 C 165 325, 178 318, 195 318 H 465 C 492 318, 510 330, 510 350 V 150" class="arrow-green"/>
+  <text x="205" y="346" class="small">new weights + bias feed into the next attempt</text>
+
+  <rect x="675" y="585" width="465" height="110" class="box-blue"/>
+  <text x="700" y="620" class="label">Why this corrects itself</text>
+  <text x="700" y="654" class="text">If output is too small, error is positive, so active weights increase.</text>
+  <text x="700" y="681" class="text">If output is too large, error is negative, so active weights decrease.</text>
+
+  <rect x="70" y="610" width="510" height="85" class="box"/>
+  <text x="95" y="643" class="label">The tiny rule</text>
+  <text x="95" y="675" class="code">change = learning_rate * delta * input</text>
+
+  <path d="M 1055 500 C 1055 545, 1030 560, 940 560 H 180 C 120 560, 110 585, 110 610" class="arrow dashed"/>
+  <text x="410" y="584" class="small">repeat this loop many times, and the output gradually moves closer to the target</text>
+</svg>
